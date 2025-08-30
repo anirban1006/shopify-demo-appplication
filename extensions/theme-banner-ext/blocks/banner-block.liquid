@@ -1,0 +1,73 @@
+{% comment %}
+  This is the main file for our Promotional Banner.
+  It contains the HTML, CSS, and the configuration schema for the Shopify Theme Editor.
+{% endcomment %}
+
+<div class="promo-banner-wrapper">
+  <p class="promo-banner-text">{{ block.settings.banner_text }}</p>
+</div>
+
+{% comment %}
+  All CSS is included directly here to ensure it's self-contained.
+{% endcomment %}
+<style>
+  .promo-banner-wrapper {
+    /* Banner Styling */
+    background-color: {{ block.settings.background_color }};
+    color: {{ block.settings.text_color }};
+    padding: 12px 20px;
+    width: 100%;
+    z-index: 1000;
+
+    /* Positioning */
+    position: sticky;
+    top: 0;
+    left: 0;
+    
+    /* Flexbox for Centering */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .promo-banner-text {
+    margin: 0;
+    padding: 0;
+    font-size: 16px;
+    font-weight: 500;
+    text-align: center;
+  }
+</style>
+
+{% comment %}
+  Schema Definition:
+  This tells the Shopify Theme Editor what settings to show the merchant.
+  This allows them to easily customize the banner without touching code.
+{% endcomment %}
+{% schema %}
+{
+  "name": "Promotional Banner",
+  "target": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "banner_text",
+      "label": "Banner Text",
+      "default": "🎉 Free Shipping on All Orders! 🎉"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#FFFFFF"
+    }
+  ]
+}
+{% endschema %}
+
